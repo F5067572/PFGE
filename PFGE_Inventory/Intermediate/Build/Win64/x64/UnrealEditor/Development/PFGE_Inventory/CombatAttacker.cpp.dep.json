@@ -1,0 +1,15 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\f5067572\\documents\\unreal projects\\pfge_inventory\\source\\pfge_inventory\\variant_combat\\interfaces\\combatattacker.cpp",
+        "ProvidedModule": "",
+        "PCH": "c:\\users\\f5067572\\documents\\unreal projects\\pfge_inventory\\intermediate\\build\\win64\\x64\\pfge_inventoryeditor\\development\\unrealed\\sharedpch.unrealed.project.valapi.valexpapi.cpp20.h.pch",
+        "Includes": [
+            "c:\\users\\f5067572\\documents\\unreal projects\\pfge_inventory\\intermediate\\build\\win64\\x64\\unrealeditor\\development\\pfge_inventory\\definitions.pfge_inventory.h",
+            "c:\\users\\f5067572\\documents\\unreal projects\\pfge_inventory\\source\\pfge_inventory\\variant_combat\\interfaces\\combatattacker.h",
+            "c:\\users\\f5067572\\documents\\unreal projects\\pfge_inventory\\intermediate\\build\\win64\\unrealeditor\\inc\\pfge_inventory\\uht\\combatattacker.generated.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}

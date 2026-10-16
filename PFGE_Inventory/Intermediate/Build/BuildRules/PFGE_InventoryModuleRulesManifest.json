@@ -1,0 +1,8 @@
+{
+	"SourceFiles": [
+		"C:\\Users\\F5067572\\Documents\\Unreal Projects\\PFGE_Inventory\\Source\\PFGE_Inventory\\PFGE_Inventory.Build.cs",
+		"C:\\Users\\F5067572\\Documents\\Unreal Projects\\PFGE_Inventory\\Source\\PFGE_Inventory.Target.cs",
+		"C:\\Users\\F5067572\\Documents\\Unreal Projects\\PFGE_Inventory\\Source\\PFGE_InventoryEditor.Target.cs"
+	],
+	"EngineVersion": "5.7.4"
+}
