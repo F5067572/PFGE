@@ -1,12 +1,12 @@
-"C:/Users/F5067572/Documents/Unreal Projects/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/Module.PFGE_Inventory.1.cpp"
-@"C:/Users/F5067572/Documents/Unreal Projects/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/PFGE_Inventory.Shared.rsp"
-/FI"C:/Users/F5067572/Documents/Unreal Projects/PFGE_Inventory/Intermediate/Build/Win64/x64/PFGE_InventoryEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h"
-/FI"C:/Users/F5067572/Documents/Unreal Projects/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/Definitions.PFGE_Inventory.h"
-/Yu"C:/Users/F5067572/Documents/Unreal Projects/PFGE_Inventory/Intermediate/Build/Win64/x64/PFGE_InventoryEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h"
-/Fp"C:/Users/F5067572/Documents/Unreal Projects/PFGE_Inventory/Intermediate/Build/Win64/x64/PFGE_InventoryEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h.pch"
-/Fo"C:/Users/F5067572/Documents/Unreal Projects/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/Module.PFGE_Inventory.1.cpp.obj"
-/experimental:log "C:/Users/F5067572/Documents/Unreal Projects/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/Module.PFGE_Inventory.1.cpp.sarif"
-/sourceDependencies "C:/Users/F5067572/Documents/Unreal Projects/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/Module.PFGE_Inventory.1.cpp.dep.json"
+"C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/Module.PFGE_Inventory.1.cpp"
+@"C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/PFGE_Inventory.Shared.rsp"
+/FI"C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/Intermediate/Build/Win64/x64/PFGE_InventoryEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h"
+/FI"C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/Definitions.PFGE_Inventory.h"
+/Yu"C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/Intermediate/Build/Win64/x64/PFGE_InventoryEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h"
+/Fp"C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/Intermediate/Build/Win64/x64/PFGE_InventoryEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h.pch"
+/Fo"C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/Module.PFGE_Inventory.1.cpp.obj"
+/experimental:log "C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/Module.PFGE_Inventory.1.cpp.sarif"
+/sourceDependencies "C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/Intermediate/Build/Win64/x64/UnrealEditor/Development/PFGE_Inventory/Module.PFGE_Inventory.1.cpp.dep.json"
 /nologo
 /Oi
 /FC

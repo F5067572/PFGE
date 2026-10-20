@@ -108,15 +108,15 @@ UEnvQueryContext_Danger::~UEnvQueryContext_Danger() {}
 // ********** End Class UEnvQueryContext_Danger ****************************************************
 
 // ********** Begin Registration *******************************************************************
-struct Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_AI_EnvQueryContext_Danger_h__Script_PFGE_Inventory_Statics
+struct Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_AI_EnvQueryContext_Danger_h__Script_PFGE_Inventory_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
 		{ Z_Construct_UClass_UEnvQueryContext_Danger, UEnvQueryContext_Danger::StaticClass, TEXT("UEnvQueryContext_Danger"), &Z_Registration_Info_UClass_UEnvQueryContext_Danger, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UEnvQueryContext_Danger), 3776350994U) },
 	};
-}; // Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_AI_EnvQueryContext_Danger_h__Script_PFGE_Inventory_Statics 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_AI_EnvQueryContext_Danger_h__Script_PFGE_Inventory_1665592960{
+}; // Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_AI_EnvQueryContext_Danger_h__Script_PFGE_Inventory_Statics 
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_AI_EnvQueryContext_Danger_h__Script_PFGE_Inventory_1665592960{
 	TEXT("/Script/PFGE_Inventory"),
-	Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_AI_EnvQueryContext_Danger_h__Script_PFGE_Inventory_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_AI_EnvQueryContext_Danger_h__Script_PFGE_Inventory_Statics::ClassInfo),
+	Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_AI_EnvQueryContext_Danger_h__Script_PFGE_Inventory_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_AI_EnvQueryContext_Danger_h__Script_PFGE_Inventory_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0,
 };

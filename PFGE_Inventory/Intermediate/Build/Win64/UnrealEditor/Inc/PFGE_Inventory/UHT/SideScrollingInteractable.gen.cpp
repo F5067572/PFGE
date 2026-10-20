@@ -169,15 +169,15 @@ DEFINE_VTABLE_PTR_HELPER_CTOR_NS(, USideScrollingInteractable);
 // ********** End Interface USideScrollingInteractable *********************************************
 
 // ********** Begin Registration *******************************************************************
-struct Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_SideScrolling_Interfaces_SideScrollingInteractable_h__Script_PFGE_Inventory_Statics
+struct Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_SideScrolling_Interfaces_SideScrollingInteractable_h__Script_PFGE_Inventory_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
 		{ Z_Construct_UClass_USideScrollingInteractable, USideScrollingInteractable::StaticClass, TEXT("USideScrollingInteractable"), &Z_Registration_Info_UClass_USideScrollingInteractable, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(USideScrollingInteractable), 769376957U) },
 	};
-}; // Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_SideScrolling_Interfaces_SideScrollingInteractable_h__Script_PFGE_Inventory_Statics 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_SideScrolling_Interfaces_SideScrollingInteractable_h__Script_PFGE_Inventory_2207547641{
+}; // Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_SideScrolling_Interfaces_SideScrollingInteractable_h__Script_PFGE_Inventory_Statics 
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_SideScrolling_Interfaces_SideScrollingInteractable_h__Script_PFGE_Inventory_2207547641{
 	TEXT("/Script/PFGE_Inventory"),
-	Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_SideScrolling_Interfaces_SideScrollingInteractable_h__Script_PFGE_Inventory_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_SideScrolling_Interfaces_SideScrollingInteractable_h__Script_PFGE_Inventory_Statics::ClassInfo),
+	Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_SideScrolling_Interfaces_SideScrollingInteractable_h__Script_PFGE_Inventory_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_SideScrolling_Interfaces_SideScrollingInteractable_h__Script_PFGE_Inventory_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0,
 };

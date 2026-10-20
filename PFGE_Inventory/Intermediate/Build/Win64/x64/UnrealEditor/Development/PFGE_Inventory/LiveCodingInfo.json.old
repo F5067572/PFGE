@@ -26,6 +26,7 @@
 		"Module.PFGE_Inventory.2.cpp.obj": [
 			"EnvQueryContext_Danger.gen.cpp.obj",
 			"EnvQueryContext_Player.gen.cpp.obj",
+			"MyCustomComponent.gen.cpp.obj",
 			"PFGE_Inventory.init.gen.cpp.obj",
 			"PFGE_InventoryCharacter.gen.cpp.obj",
 			"PFGE_InventoryGameMode.gen.cpp.obj",
@@ -47,14 +48,14 @@
 			"SideScrollingStateTreeUtility.gen.cpp.obj",
 			"SideScrollingUI.gen.cpp.obj",
 			"PerModuleInline.gen.cpp.obj",
+			"MyCustomComponent.cpp.obj",
 			"PFGE_Inventory.cpp.obj",
 			"PFGE_InventoryCharacter.cpp.obj",
 			"PFGE_InventoryGameMode.cpp.obj",
 			"PFGE_InventoryPlayerController.cpp.obj",
 			"CombatAIController.cpp.obj",
 			"CombatEnemy.cpp.obj",
-			"CombatEnemySpawner.cpp.obj",
-			"CombatStateTreeUtility.cpp.obj"
+			"CombatEnemySpawner.cpp.obj"
 		]
 	}
 }

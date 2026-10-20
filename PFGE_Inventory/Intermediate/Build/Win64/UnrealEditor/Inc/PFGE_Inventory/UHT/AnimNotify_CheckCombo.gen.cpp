@@ -109,15 +109,15 @@ UAnimNotify_CheckCombo::~UAnimNotify_CheckCombo() {}
 // ********** End Class UAnimNotify_CheckCombo *****************************************************
 
 // ********** Begin Registration *******************************************************************
-struct Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_Animation_AnimNotify_CheckCombo_h__Script_PFGE_Inventory_Statics
+struct Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_Animation_AnimNotify_CheckCombo_h__Script_PFGE_Inventory_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
 		{ Z_Construct_UClass_UAnimNotify_CheckCombo, UAnimNotify_CheckCombo::StaticClass, TEXT("UAnimNotify_CheckCombo"), &Z_Registration_Info_UClass_UAnimNotify_CheckCombo, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UAnimNotify_CheckCombo), 3337977226U) },
 	};
-}; // Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_Animation_AnimNotify_CheckCombo_h__Script_PFGE_Inventory_Statics 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_Animation_AnimNotify_CheckCombo_h__Script_PFGE_Inventory_1853202805{
+}; // Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_Animation_AnimNotify_CheckCombo_h__Script_PFGE_Inventory_Statics 
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_Animation_AnimNotify_CheckCombo_h__Script_PFGE_Inventory_1853202805{
 	TEXT("/Script/PFGE_Inventory"),
-	Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_Animation_AnimNotify_CheckCombo_h__Script_PFGE_Inventory_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_Animation_AnimNotify_CheckCombo_h__Script_PFGE_Inventory_Statics::ClassInfo),
+	Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_Animation_AnimNotify_CheckCombo_h__Script_PFGE_Inventory_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_Variant_Combat_Animation_AnimNotify_CheckCombo_h__Script_PFGE_Inventory_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0,
 };

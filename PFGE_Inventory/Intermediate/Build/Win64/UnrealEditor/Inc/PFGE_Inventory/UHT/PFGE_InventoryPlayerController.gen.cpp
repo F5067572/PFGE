@@ -195,15 +195,15 @@ APFGE_InventoryPlayerController::~APFGE_InventoryPlayerController() {}
 // ********** End Class APFGE_InventoryPlayerController ********************************************
 
 // ********** Begin Registration *******************************************************************
-struct Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryPlayerController_h__Script_PFGE_Inventory_Statics
+struct Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryPlayerController_h__Script_PFGE_Inventory_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
 		{ Z_Construct_UClass_APFGE_InventoryPlayerController, APFGE_InventoryPlayerController::StaticClass, TEXT("APFGE_InventoryPlayerController"), &Z_Registration_Info_UClass_APFGE_InventoryPlayerController, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(APFGE_InventoryPlayerController), 3746312429U) },
 	};
-}; // Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryPlayerController_h__Script_PFGE_Inventory_Statics 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryPlayerController_h__Script_PFGE_Inventory_1504638867{
+}; // Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryPlayerController_h__Script_PFGE_Inventory_Statics 
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryPlayerController_h__Script_PFGE_Inventory_1504638867{
 	TEXT("/Script/PFGE_Inventory"),
-	Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryPlayerController_h__Script_PFGE_Inventory_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryPlayerController_h__Script_PFGE_Inventory_Statics::ClassInfo),
+	Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryPlayerController_h__Script_PFGE_Inventory_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryPlayerController_h__Script_PFGE_Inventory_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0,
 };

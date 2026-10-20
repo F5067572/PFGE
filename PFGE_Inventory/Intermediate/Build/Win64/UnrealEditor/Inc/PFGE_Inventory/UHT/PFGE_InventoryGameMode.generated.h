@@ -20,7 +20,7 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 struct Z_Construct_UClass_APFGE_InventoryGameMode_Statics;
 PFGE_INVENTORY_API UClass* Z_Construct_UClass_APFGE_InventoryGameMode_NoRegister();
 
-#define FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_15_INCLASS_NO_PURE_DECLS \
+#define FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_15_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesAPFGE_InventoryGameMode(); \
 	friend struct ::Z_Construct_UClass_APFGE_InventoryGameMode_Statics; \
@@ -31,7 +31,7 @@ public: \
 	DECLARE_SERIALIZER(APFGE_InventoryGameMode)
 
 
-#define FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_15_ENHANCED_CONSTRUCTORS \
+#define FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_15_ENHANCED_CONSTRUCTORS \
 	/** Deleted move- and copy-constructors, should never be used */ \
 	APFGE_InventoryGameMode(APFGE_InventoryGameMode&&) = delete; \
 	APFGE_InventoryGameMode(const APFGE_InventoryGameMode&) = delete; \
@@ -41,12 +41,12 @@ public: \
 	NO_API virtual ~APFGE_InventoryGameMode();
 
 
-#define FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_12_PROLOG
-#define FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_15_GENERATED_BODY \
+#define FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_12_PROLOG
+#define FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_15_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_15_INCLASS_NO_PURE_DECLS \
-	FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_15_ENHANCED_CONSTRUCTORS \
+	FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_15_INCLASS_NO_PURE_DECLS \
+	FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h_15_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 
@@ -56,6 +56,6 @@ class APFGE_InventoryGameMode;
 // ********** End Class APFGE_InventoryGameMode ****************************************************
 
 #undef CURRENT_FILE_ID
-#define CURRENT_FILE_ID FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h
+#define CURRENT_FILE_ID FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_PFGE_InventoryGameMode_h
 
 PRAGMA_ENABLE_DEPRECATION_WARNINGS

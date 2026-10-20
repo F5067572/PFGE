@@ -17,14 +17,14 @@
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
 
 // ********** Begin Class UMyCustomComponent *******************************************************
-#define FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_RPC_WRAPPERS_NO_PURE_DECLS \
+#define FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_RPC_WRAPPERS_NO_PURE_DECLS \
 	DECLARE_FUNCTION(execTrace);
 
 
 struct Z_Construct_UClass_UMyCustomComponent_Statics;
 PFGE_INVENTORY_API UClass* Z_Construct_UClass_UMyCustomComponent_NoRegister();
 
-#define FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_INCLASS_NO_PURE_DECLS \
+#define FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_INCLASS_NO_PURE_DECLS \
 private: \
 	static void StaticRegisterNativesUMyCustomComponent(); \
 	friend struct ::Z_Construct_UClass_UMyCustomComponent_Statics; \
@@ -35,7 +35,7 @@ public: \
 	DECLARE_SERIALIZER(UMyCustomComponent)
 
 
-#define FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_ENHANCED_CONSTRUCTORS \
+#define FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_ENHANCED_CONSTRUCTORS \
 	/** Deleted move- and copy-constructors, should never be used */ \
 	UMyCustomComponent(UMyCustomComponent&&) = delete; \
 	UMyCustomComponent(const UMyCustomComponent&) = delete; \
@@ -45,13 +45,13 @@ public: \
 	NO_API virtual ~UMyCustomComponent();
 
 
-#define FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_10_PROLOG
-#define FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_GENERATED_BODY \
+#define FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_10_PROLOG
+#define FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_RPC_WRAPPERS_NO_PURE_DECLS \
-	FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_INCLASS_NO_PURE_DECLS \
-	FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_ENHANCED_CONSTRUCTORS \
+	FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_RPC_WRAPPERS_NO_PURE_DECLS \
+	FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_INCLASS_NO_PURE_DECLS \
+	FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 
@@ -61,6 +61,6 @@ class UMyCustomComponent;
 // ********** End Class UMyCustomComponent *********************************************************
 
 #undef CURRENT_FILE_ID
-#define CURRENT_FILE_ID FID_Users_F5067572_Documents_Unreal_Projects_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h
+#define CURRENT_FILE_ID FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h
 
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
