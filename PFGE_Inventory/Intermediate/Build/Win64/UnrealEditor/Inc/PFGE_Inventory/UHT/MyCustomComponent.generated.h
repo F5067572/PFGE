@@ -15,9 +15,11 @@
 #include "UObject/ScriptMacros.h"
 
 PRAGMA_DISABLE_DEPRECATION_WARNINGS
+class UStaticMeshComponent;
 
 // ********** Begin Class UMyCustomComponent *******************************************************
 #define FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h_13_RPC_WRAPPERS_NO_PURE_DECLS \
+	DECLARE_FUNCTION(execAddItemToInventory); \
 	DECLARE_FUNCTION(execTrace);
 
 

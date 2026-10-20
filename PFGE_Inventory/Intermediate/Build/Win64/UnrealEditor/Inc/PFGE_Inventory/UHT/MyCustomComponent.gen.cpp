@@ -13,10 +13,66 @@ void EmptyLinkFunctionForGeneratedCodeMyCustomComponent() {}
 
 // ********** Begin Cross Module References ********************************************************
 ENGINE_API UClass* Z_Construct_UClass_UActorComponent();
+ENGINE_API UClass* Z_Construct_UClass_UStaticMeshComponent_NoRegister();
 PFGE_INVENTORY_API UClass* Z_Construct_UClass_UMyCustomComponent();
 PFGE_INVENTORY_API UClass* Z_Construct_UClass_UMyCustomComponent_NoRegister();
 UPackage* Z_Construct_UPackage__Script_PFGE_Inventory();
 // ********** End Cross Module References **********************************************************
+
+// ********** Begin Class UMyCustomComponent Function AddItemToInventory ***************************
+struct Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics
+{
+	struct MyCustomComponent_eventAddItemToInventory_Parms
+	{
+		UStaticMeshComponent* Pickup;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Function_MetaDataParams[] = {
+		{ "Category", "Cutom" },
+		{ "ModuleRelativePath", "MyCustomComponent.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Pickup_MetaData[] = {
+		{ "EditInline", "true" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function AddItemToInventory constinit property declarations ********************
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_Pickup;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function AddItemToInventory constinit property declarations **********************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function AddItemToInventory Property Definitions *******************************
+const UECodeGen_Private::FObjectPropertyParams Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::NewProp_Pickup = { "Pickup", nullptr, (EPropertyFlags)0x0010000000080080, UECodeGen_Private::EPropertyGenFlags::Object, RF_Public|RF_Transient|RF_MarkAsNative, nullptr, nullptr, 1, STRUCT_OFFSET(MyCustomComponent_eventAddItemToInventory_Parms, Pickup), Z_Construct_UClass_UStaticMeshComponent_NoRegister, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Pickup_MetaData), NewProp_Pickup_MetaData) };
+const UECodeGen_Private::FPropertyParamsBase* const Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::NewProp_Pickup,
+};
+static_assert(UE_ARRAY_COUNT(Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::PropPointers) < 2048);
+// ********** End Function AddItemToInventory Property Definitions *********************************
+const UECodeGen_Private::FFunctionParams Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::FuncParams = { { (UObject*(*)())Z_Construct_UClass_UMyCustomComponent, nullptr, "AddItemToInventory", 	Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::PropPointers, 
+	UE_ARRAY_COUNT(Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::PropPointers), 
+sizeof(Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::MyCustomComponent_eventAddItemToInventory_Parms),
+RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x04020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::Function_MetaDataParams), Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::Function_MetaDataParams)},  };
+static_assert(sizeof(Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::MyCustomComponent_eventAddItemToInventory_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory()
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory_Statics::FuncParams);
+	}
+	return ReturnFunction;
+}
+DEFINE_FUNCTION(UMyCustomComponent::execAddItemToInventory)
+{
+	P_GET_OBJECT(UStaticMeshComponent,Z_Param_Pickup);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->AddItemToInventory(Z_Param_Pickup);
+	P_NATIVE_END;
+}
+// ********** End Class UMyCustomComponent Function AddItemToInventory *****************************
 
 // ********** Begin Class UMyCustomComponent Function Trace ****************************************
 struct Z_Construct_UFunction_UMyCustomComponent_Trace_Statics
@@ -98,10 +154,12 @@ struct Z_Construct_UClass_UMyCustomComponent_Statics
 // ********** Begin Class UMyCustomComponent constinit property declarations ***********************
 // ********** End Class UMyCustomComponent constinit property declarations *************************
 	static constexpr UE::CodeGen::FClassNativeFunction Funcs[] = {
+		{ .NameUTF8 = UTF8TEXT("AddItemToInventory"), .Pointer = &UMyCustomComponent::execAddItemToInventory },
 		{ .NameUTF8 = UTF8TEXT("Trace"), .Pointer = &UMyCustomComponent::execTrace },
 	};
 	static UObject* (*const DependentSingletons[])();
 	static constexpr FClassFunctionLinkInfo FuncInfo[] = {
+		{ &Z_Construct_UFunction_UMyCustomComponent_AddItemToInventory, "AddItemToInventory" }, // 2907285718
 		{ &Z_Construct_UFunction_UMyCustomComponent_Trace, "Trace" }, // 3756019750
 	};
 	static_assert(UE_ARRAY_COUNT(FuncInfo) < 2048);
@@ -151,10 +209,10 @@ UMyCustomComponent::~UMyCustomComponent() {}
 struct Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h__Script_PFGE_Inventory_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UMyCustomComponent, UMyCustomComponent::StaticClass, TEXT("UMyCustomComponent"), &Z_Registration_Info_UClass_UMyCustomComponent, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UMyCustomComponent), 2871912531U) },
+		{ Z_Construct_UClass_UMyCustomComponent, UMyCustomComponent::StaticClass, TEXT("UMyCustomComponent"), &Z_Registration_Info_UClass_UMyCustomComponent, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UMyCustomComponent), 1388580320U) },
 	};
 }; // Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h__Script_PFGE_Inventory_Statics 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h__Script_PFGE_Inventory_562038252{
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h__Script_PFGE_Inventory_3353967161{
 	TEXT("/Script/PFGE_Inventory"),
 	Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h__Script_PFGE_Inventory_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_F5067572_Documents_GitHub_PFGE_PFGE_Inventory_Source_PFGE_Inventory_MyCustomComponent_h__Script_PFGE_Inventory_Statics::ClassInfo),
 	nullptr, 0,

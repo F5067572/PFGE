@@ -53,3 +53,9 @@ void UMyCustomComponent::Trace()
 }
 
 
+void UMyCustomComponent::AddItemToInventory(UStaticMeshComponen* Pickup)
+{
+
+}
+
+

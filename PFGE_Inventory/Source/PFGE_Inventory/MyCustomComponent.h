@@ -32,6 +32,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "Cutom")
 	void Trace();
+
+	UFUNCTION(BlueprintCallable, Category = "Cutom")
+	void AddItemToInventory(UStaticMeshComponent* Pickup);
 		
 
 };

@@ -1,0 +1,63 @@
+Log started at 10/20/2026 11:50:19 (2026-10-20T10:50:19Z)
+Resolved project argument C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/PFGE_Inventory.uproject to C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\PFGE_Inventory.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\F5067572\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\F5067572\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\F5067572\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\Intermediate\Build\XmlConfigCache.bin): C:\Users\F5067572\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\Intermediate\Build\XmlConfigCache.bin): C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\Intermediate\Build\XmlConfigCache.bin): C:\Users\F5067572\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Log file: C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\Saved\Logs\UnrealVersionSelector-2026.10.20-11.50.19.log
+
+Setting temp directory to 'C:\Users\F5067572\AppData\Local\Temp\UnrealBuildTool\8befe023'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Resolved project argument C:/Users/F5067572/Documents/GitHub/PFGE/PFGE_Inventory/PFGE_Inventory.uproject to C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\PFGE_Inventory.uproject
+Reading configuration file from cache (C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\Intermediate\Build\XmlConfigCache.bin): C:\Users\F5067572\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\Intermediate\Build\XmlConfigCache.bin): C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\F5067572\Documents\GitHub\PFGE\PFGE_Inventory\Intermediate\Build\XmlConfigCache.bin): C:\Users\F5067572\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Registering project generator UnrealBuildTool.AndroidProjectGenerator for Android
+Skipping project file generator registration for Android due to no valid BuildPlatform.
+Registering project generator UnrealBuildTool.IOSProjectGenerator for IOS
+Skipping project file generator registration for IOS due to no valid BuildPlatform.
+Registering project generator UnrealBuildTool.LinuxProjectGenerator for Linux
+Skipping project file generator registration for Linux due to no valid BuildPlatform.
+Registering project generator UnrealBuildTool.LinuxProjectGenerator for LinuxArm64
+Skipping project file generator registration for LinuxArm64 due to no valid BuildPlatform.
+Registering project generator UnrealBuildTool.MacProjectGenerator for Mac
+Skipping project file generator registration for Mac due to no valid BuildPlatform.
+Registering project generator UnrealBuildTool.TVOSProjectGenerator for TVOS
+Skipping project file generator registration for TVOS due to no valid BuildPlatform.
+Registering project generator UnrealBuildTool.WindowsProjectGenerator for Win64
+Registering project generator UnrealBuildTool.VisionOSProjectGenerator for VisionOS
+Skipping project file generator registration for VisionOS due to no valid BuildPlatform.
+
+---   SDK INFO START   ---
+---   SDK INFO END   ---
+
+
+Generating VisualStudio project files:
+Discovering modules, targets and source code for project...
+Unhandled exception: UnauthorizedAccessException: Access to the path 'C:\Program Files\Epic Games\5.7\Engine\Intermediate\ProjectFiles' is denied.
+   at System.IO.FileSystem.CreateDirectory(String fullPath, Byte[] securityDescriptor)
+   at System.IO.Directory.CreateDirectory(String path)
+   at UnrealBuildTool.Utils.WriteFileIfChanged(FileItem FileItem, String Contents, StringComparison Comparison, ILogger Logger) in D:\build\++UE5\Sync\Engine\Source\Programs\UnrealBuildTool\System\Utils.cs:line 1882
+   at UnrealBuildTool.ProjectFileGenerator.GenerateProjectFiles(PlatformProjectGeneratorCollection PlatformProjectGenerators, String[] Arguments, ILogger Logger) in D:\build\++UE5\Sync\Engine\Source\Programs\UnrealBuildTool\ProjectFiles\ProjectFileGenerator.cs:line 1072
+   at UnrealBuildTool.GenerateProjectFilesMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger) in D:\build\++UE5\Sync\Engine\Source\Programs\UnrealBuildTool\Modes\GenerateProjectFilesMode.cs:line 270
+   at UnrealBuildTool.UnrealBuildTool.Main(String[] ArgumentsArray) in D:\build\++UE5\Sync\Engine\Source\Programs\UnrealBuildTool\UnrealBuildTool.cs:line 653
+WriteFileIfChanged() wrote 0 changed files of 2 requested writes.
+
+Result: Failed (OtherCompilationError)
+Total execution time: 0.61 seconds
