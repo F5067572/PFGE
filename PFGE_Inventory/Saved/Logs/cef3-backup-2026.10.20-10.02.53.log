@@ -1,6 +1,0 @@
-[31836:34116:1016/121153.767:WARNING:chrome_main_delegate.cc(745)] This is Chrome version 128.0.6613.138 (not a warning)
-[31836:34116:1016/121153.833:WARNING:account_consistency_mode_manager.cc(77)] Desktop Identity Consistency cannot be enabled as no OAuth client ID and client secret have been configured.
-[46964:44156:1016/121201.107:WARNING:frame_impl.cc(430)] virtual CefFrameImpl::SendProcessMessage sent to detached frame 5-4C21F2E6347D516E033EB59EFF903ACD will be ignored
-[31836:25456:1016/121852.182:ERROR:dns_config_service.cc(273)] DNS config watch failed.
-[55472:22688:1016/121852.182:ERROR:dns_config_service.cc(273)] DNS config watch failed.
-[31836:34116:1016/124318.070:WARNING:pref_notifier_impl.cc(41)] Pref observer for media_router.cast_allow_all_ips found at shutdown.
