@@ -8,6 +8,21 @@
 
 #include "MyCustomComponent.generated.h"
 
+//Declaring Inventory Class
+USTRUCT(BlueprintType)
+struct FInventoryData
+{
+	GENERATED_BODY()
+		
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Inventory")
+	FString ItemName;
+		
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Inventory")
+	int32 ItemAmount;
+};
+
+
+
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class PFGE_INVENTORY_API UMyCustomComponent : public UActorComponent
 {
@@ -15,11 +30,14 @@ class PFGE_INVENTORY_API UMyCustomComponent : public UActorComponent
 
 public:	
 	// Sets default values for this component's properties
+	
+	
+	
 	UMyCustomComponent();
 	virtual void BeginPlay() override;
 
 protected:
-	// Called when the game starts
+	
 	
 	
 
@@ -32,10 +50,15 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 	
 	UFUNCTION(BlueprintCallable, Category = "Cutom")
-	void Trace();
+	void PrintStruct();
 
 	UFUNCTION(BlueprintCallable, Category = "Cutom")
 	void AddItemToInventory(AActor* Pickup);
 	
 	
+	
+	
 };
+
+
+

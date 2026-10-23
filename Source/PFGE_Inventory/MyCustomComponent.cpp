@@ -47,8 +47,9 @@ void UMyCustomComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 	// ...
 }
 
-void UMyCustomComponent::Trace()
+void UMyCustomComponent::PrintStruct()
 {
+	
 	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Hello World"));
 }
 
