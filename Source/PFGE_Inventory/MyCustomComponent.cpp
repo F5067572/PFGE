@@ -58,6 +58,8 @@ void UMyCustomComponent::AddItemToInventory(AActor* Pickup)
 {
 	
 	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, Pickup->GetClass()->GetName());
+	mInventory.ItemName.Add(Pickup->GetName());
+	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, mInventory.ItemName[0]);
 	delete(Pickup);
 	
 	

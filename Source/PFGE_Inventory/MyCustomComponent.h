@@ -15,10 +15,9 @@ struct FInventoryData
 	GENERATED_BODY()
 		
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Inventory")
-	FString ItemName;
-		
+	TArray<FString> ItemName;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Inventory")
-	int32 ItemAmount;
+	TArray<int32> ItemAmount;
 };
 
 
@@ -54,6 +53,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Cutom")
 	void AddItemToInventory(AActor* Pickup);
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Inventory")
+	FInventoryData mInventory;
 	
 	
 	
