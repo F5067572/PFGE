@@ -1,6 +1,8 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "MyCustomComponent.h"
+
+#include "Algo/Contains.h"
 #include "Engine/World.h"
 
 #include "GameFramework/Actor.h"
@@ -56,13 +58,29 @@ void UMyCustomComponent::PrintStruct()
 
 void UMyCustomComponent::AddItemToInventory(AActor* Pickup)
 {
+	if (mInventory.ItemName.Contains(Pickup->GetDefaultConfigFilename()))
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, TEXT("Item already exists"));
+		int i = mInventory.ItemName.Find(Pickup->GetDefaultConfigFilename());
+		mInventory.ItemAmount[i]++;
+	}
+	else
+	{
+		mInventory.ItemName.Add(Pickup->GetDefaultConfigFilename());
+		mInventory.ItemAmount.Add(1);
+	}
 	
-	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, Pickup->GetClass()->GetName());
-	mInventory.ItemName.Add(Pickup->GetName());
-	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, mInventory.ItemName[0]);
-	delete(Pickup);
+	
+		
+	
+	
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, mInventory.ItemName[0]);
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Green,  FString::FromInt(mInventory.ItemAmount[0]));
+	
+	//Pickup->Destroy(true);
 	
 	
 }
+
 
 
