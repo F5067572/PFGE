@@ -8,9 +8,13 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/Controller.h"
 #include "EnhancedInputComponent.h"
+#include "Inventory/UserInterface/PFGE_InventoryHUD.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
 #include "PFGE_Inventory.h"
+
+#include "DrawDebugHelpers.h"
+
 
 APFGE_InventoryCharacter::APFGE_InventoryCharacter()
 {
@@ -45,6 +49,11 @@ APFGE_InventoryCharacter::APFGE_InventoryCharacter()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
+	
+	InteractionCheckFrequency = 0.1f;
+	InteractionCheckDistance = 225.0f;
+	
+	BaseEyeHeight = 74.0f;
 
 	// Note: The skeletal mesh and anim blueprint references on the Mesh component (inherited from Character) 
 	// are set in the derived blueprint asset named ThirdPersonCharacter (to avoid direct content references in C++)
@@ -88,6 +97,164 @@ void APFGE_InventoryCharacter::Look(const FInputActionValue& Value)
 
 	// route the input
 	DoLook(LookAxisVector.X, LookAxisVector.Y);
+}
+
+//LINE TRACE
+void APFGE_InventoryCharacter::PerformInteractionCheck()
+{
+	InteractionData.LastInteractionCheckTime = GetWorld()->GetTimeSeconds();
+	
+	FVector TraceStart{GetPawnViewLocation()};
+	FVector TraceEnd{TraceStart + (GetViewRotation().Vector() * InteractionCheckDistance)};
+	
+	//Only shoots a line trace if camera is facing where the player is facing
+	float LookDirection = FVector::DotProduct(GetActorForwardVector(), GetViewRotation().Vector());
+	if (LookDirection > 0.0f)
+	{
+		DrawDebugLine(GetWorld(), TraceStart, TraceEnd, FColor::Red, false, 1.0f, 0, 2.0f);
+	
+		FCollisionQueryParams QueryParams;
+		QueryParams.AddIgnoredActor(this);
+		FHitResult TraceHit;
+	
+		if (GetWorld()->LineTraceSingleByChannel(TraceHit, TraceStart, TraceEnd, ECC_Visibility, QueryParams))
+		{
+			if (TraceHit.GetActor()->GetClass()->ImplementsInterface(UInteractionInterface::StaticClass()))
+			{
+				
+				if (TraceHit.GetActor() != InteractionData.CurrentInteractable)
+				{
+					FoundInteractable(TraceHit.GetActor());
+					return;
+				}
+				if (TraceHit.GetActor() == InteractionData.CurrentInteractable)
+				{
+					return;
+				}
+			
+			}
+		}
+	}
+	
+	NoInteractableFound();
+}
+
+void APFGE_InventoryCharacter::FoundInteractable(AActor* NewInteractable)
+{
+	if (IsInteracting())
+	{
+		EndInteract();
+	}
+	
+	if (InteractionData.CurrentInteractable)
+	{
+		TargetInteractable = InteractionData.CurrentInteractable;
+		TargetInteractable->EndFocus();
+	}
+	
+	InteractionData.CurrentInteractable = NewInteractable;
+	TargetInteractable = NewInteractable;
+	
+	HUD->UpdateInteractionWidget(&TargetInteractable->InteractableData);
+	
+	TargetInteractable->BeginFocus();
+}
+
+void APFGE_InventoryCharacter::NoInteractableFound()
+{
+	if (IsInteracting())
+	{
+		GetWorldTimerManager().ClearTimer(TimerHandle_Interaction);
+	}
+	
+	if (InteractionData.CurrentInteractable)
+	{
+		if (IsValid(TargetInteractable.GetObject()))
+		{
+			TargetInteractable->EndFocus();
+		}
+		
+		HUD->HideInteractionWidget();
+		
+		InteractionData.CurrentInteractable = nullptr;
+		TargetInteractable = nullptr;
+	}
+	
+}
+
+void APFGE_InventoryCharacter::BeginInteract()
+{
+	PerformInteractionCheck(); //Verification that nothing has changed with interactable since beginning interaction
+	
+	if (InteractionData.CurrentInteractable)
+	{
+		if (IsValid(TargetInteractable.GetObject()))
+		{
+			TargetInteractable->BeginInteract();
+			
+			if (FMath::IsNearlyZero(TargetInteractable->InteractableData.InteractionDuration, 0.1f))
+			{
+				Interact();
+			}
+			else
+			{
+				//starts timer
+				GetWorldTimerManager().SetTimer(TimerHandle_Interaction, 
+					this,
+					&APFGE_InventoryCharacter::Interact, 
+					TargetInteractable->InteractableData.InteractionDuration, 
+					false);
+					
+				
+				
+			}
+		}
+	}
+}
+
+void APFGE_InventoryCharacter::EndInteract()
+{
+	GetWorldTimerManager().ClearTimer(TimerHandle_Interaction);
+	
+	if (IsValid(TargetInteractable.GetObject()))
+	{
+		TargetInteractable->EndInteract();
+	}
+}
+
+void APFGE_InventoryCharacter::Interact()
+{
+	GetWorldTimerManager().ClearTimer(TimerHandle_Interaction);
+	if (IsValid(TargetInteractable.GetObject()))
+	{
+		TargetInteractable->Interact(this);
+	}
+}
+
+void APFGE_InventoryCharacter::DoInteract()
+{
+	if (GetWorld()->TimeSince(InteractionData.LastInteractionCheckTime) > InteractionCheckFrequency)
+	{
+		PerformInteractionCheck();
+	}
+}
+
+void APFGE_InventoryCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+	
+}
+
+void APFGE_InventoryCharacter::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	
+	
+}
+
+void APFGE_InventoryCharacter::BeginHUD()
+{
+	HUD = Cast<APFGE_InventoryHUD>(GetWorld()->GetFirstPlayerController()->GetHUD());
 }
 
 void APFGE_InventoryCharacter::DoMove(float Right, float Forward)
