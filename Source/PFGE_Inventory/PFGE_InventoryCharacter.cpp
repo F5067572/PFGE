@@ -14,6 +14,7 @@
 #include "PFGE_Inventory.h"
 
 #include "DrawDebugHelpers.h"
+#include "Inventory/Components/InventoryComponent.h"
 
 
 APFGE_InventoryCharacter::APFGE_InventoryCharacter()
@@ -44,6 +45,10 @@ APFGE_InventoryCharacter::APFGE_InventoryCharacter()
 	CameraBoom->SetupAttachment(RootComponent);
 	CameraBoom->TargetArmLength = 400.0f;
 	CameraBoom->bUsePawnControlRotation = true;
+	
+	PlayerInventory = CreateDefaultSubobject<UInventoryComponent>(TEXT("PlayerInventory"));
+	PlayerInventory->SetSlotsCapacity(20);
+	PlayerInventory->SetWeightCapacity(50.0);
 
 	// Create a follow camera
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
@@ -239,6 +244,11 @@ void APFGE_InventoryCharacter::DoInteract()
 	}
 }
 
+void APFGE_InventoryCharacter::ToggleMenu()
+{
+	HUD->ToggleMenu();
+}
+
 void APFGE_InventoryCharacter::BeginPlay()
 {
 	Super::BeginPlay();
@@ -297,4 +307,12 @@ void APFGE_InventoryCharacter::DoJumpEnd()
 {
 	// signal the character to stop jumping
 	StopJumping();
+}
+
+void APFGE_InventoryCharacter::UpdateInteractionWidget() const
+{
+	if (IsValid(TargetInteractable.GetObject()))
+	{
+		HUD->UpdateInteractionWidget(&TargetInteractable->InteractableData);
+	}
 }

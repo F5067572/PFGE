@@ -3,8 +3,17 @@
 
 #include "Inventory/Items/ItemBase.h"
 
-UItemBase::UItemBase()
+#include "Inventory/Components/InventoryComponent.h"
+
+UItemBase::UItemBase() : bIsCopy(false), bIsPickup(false)
 {
+	
+}
+
+void UItemBase::ResetItemFlags()
+{
+	bIsCopy = false;
+	bIsPickup = false;
 	
 }
 
@@ -20,6 +29,7 @@ UItemBase* UItemBase::CreateItemCopy() const
 	ItemCopy->NumericData = this->NumericData;
 	ItemCopy->ItemStatistics = this->ItemStatistics;
 	ItemCopy->AssetData = this->AssetData;
+	ItemCopy->bIsCopy = true;
 	
 	return ItemCopy;
 }
@@ -31,13 +41,13 @@ void UItemBase::SetQuantity(const int32 NewQuantity)
 		//Checks to see if Stackable. if True then sets MaxValue to MaxStackSize. If False then set 1
 		Quantity = FMath::Clamp(NewQuantity, 0, NumericData.bIsStackable? NumericData.MaxStackSize : 1);  
 		
-		//if (OwningInventory)
-		//{
-		//  if (Quantity <= 0)
-		//  {
-		//		OwningInventory->RemoveItem(this)
-		//	}
-		//}
+		if (OwningInventory)
+		{
+			if (Quantity <= 0)
+			{
+				OwningInventory->RemoveSingleInstanceOfItem(this);
+			}
+		}
 	}
 }
 

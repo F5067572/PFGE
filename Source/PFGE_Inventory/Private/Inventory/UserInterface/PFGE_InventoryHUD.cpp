@@ -51,6 +51,26 @@ void APFGE_InventoryHUD::HideMenu()
 	}
 }
 
+void APFGE_InventoryHUD::ToggleMenu()
+{
+	if (bIsMenuVisible)
+	{
+		HideMenu();
+		
+		const FInputModeGameOnly InputMode;
+		GetOwningPlayerController()->SetInputMode(InputMode);
+		GetOwningPlayerController()->SetShowMouseCursor(false);
+	}
+	else
+	{
+		DisplayMenu();
+		
+		const FInputModeGameAndUI InputMode;
+		GetOwningPlayerController()->SetInputMode(InputMode);
+		GetOwningPlayerController()->SetShowMouseCursor(true);
+	}
+}
+
 void APFGE_InventoryHUD::ShowInteractionWidget() const
 {
 	if (InteractionWidget) //Checks like an IsValid to prevent Crashes

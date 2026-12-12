@@ -8,6 +8,7 @@
 #include "Logging/LogMacros.h"
 #include "PFGE_InventoryCharacter.generated.h"
 
+class UInventoryComponent;
 class APFGE_InventoryHUD;
 
 USTRUCT()
@@ -94,6 +95,9 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category="Character | Interaction")
 	TScriptInterface<IInteractionInterface> TargetInteractable;
 	
+	UPROPERTY(VisibleAnywhere, Category="Character | Inventory")
+	UInventoryComponent* PlayerInventory;
+	
 	float InteractionCheckFrequency;
 	
 	float InteractionCheckDistance;
@@ -116,6 +120,9 @@ protected:
 	
 	UFUNCTION(BlueprintCallable, Category="Character|Interaction")
 	void DoInteract();
+	
+	UFUNCTION(BlueprintCallable, Category="Character|HUD")
+	void ToggleMenu();
 	
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
@@ -150,6 +157,10 @@ public:
 	FORCEINLINE class UCameraComponent* GetFollowCamera() const { return FollowCamera; }
 	
 	FORCEINLINE bool IsInteracting() const { return GetWorldTimerManager().IsTimerActive(TimerHandle_Interaction); };
+	
+	FORCEINLINE UInventoryComponent* GetInventory() const { return PlayerInventory; }
+	
+	void UpdateInteractionWidget() const;
 	
 };
 

@@ -8,6 +8,7 @@
 #include "Inventory/Data/ItemDataStructs.h"
 #include "ItemBase.generated.h"
 
+class UInventoryComponent;
 /**
  * 
  */
@@ -21,8 +22,8 @@ public:
 	//Item Properties (Same as in ItemDataStructs.h but added Quantity)
 	//UIMin/UIMax sets the minimum and maximum stack amount. Min is 1 not 0 because if it were 0 then it wouldn't be in inventory
 	
-	//UPROPERTY()
-	//UInventoryComponenr* OwningInventory;
+	UPROPERTY()
+	UInventoryComponent* OwningInventory;
 	
 	UPROPERTY(VisibleAnywhere, Category = "Item")
 	int32 Quantity;
@@ -48,7 +49,12 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Item")
 	FItemAssetData AssetData;
 	
+	bool bIsCopy;
+	bool bIsPickup;
+	
 	UItemBase();
+	
+	void ResetItemFlags();
 	
 	UFUNCTION(Category = "Item")
 	UItemBase* CreateItemCopy() const;
