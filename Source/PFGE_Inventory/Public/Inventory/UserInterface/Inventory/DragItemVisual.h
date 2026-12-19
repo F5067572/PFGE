@@ -16,7 +16,7 @@ UCLASS()
 class PFGE_INVENTORY_API UDragItemVisual : public UUserWidget
 {
 	GENERATED_BODY()
-protected:
+public:
 	
 	UPROPERTY(VisibleAnywhere, Category = "Drag Item", meta=(BindWidget))
 	UBorder* ItemBorder;

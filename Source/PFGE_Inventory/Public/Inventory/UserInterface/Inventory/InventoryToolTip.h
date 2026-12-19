@@ -46,6 +46,18 @@ public:
 	UTextBlock* StackSizeText;
 	
 	UPROPERTY(meta=(BindWidget))
+	UTextBlock* DamageText;
+	
+	UPROPERTY(meta=(BindWidget))
+	UTextBlock* ItemTypeText;
+	
+	UPROPERTY(meta=(BindWidget))
+	UTextBlock* UsageTextBlock;
+	
+	UPROPERTY(meta=(BindWidget))
+	UTextBlock* ArmourText;
+	
+	UPROPERTY(meta=(BindWidget))
 	UTextBlock* SellValue;
 	
 	UPROPERTY(meta=(BindWidget))

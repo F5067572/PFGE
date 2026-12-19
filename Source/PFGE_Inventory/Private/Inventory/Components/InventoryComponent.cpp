@@ -89,6 +89,78 @@ void UInventoryComponent::SplitExistingStack(UItemBase* ItemIn, const int32 Amou
 	}
 }
 
+void UInventoryComponent::SortByWeight(bool Ascending)
+{
+	if (Ascending)
+	{
+		InventoryContents.Sort([] (TObjectPtr<UItemBase> Item1, TObjectPtr<UItemBase> Item2)
+		{
+			return Item1->GetItemStackWeight() >= Item2->GetItemStackWeight();
+		});
+	}
+	else
+	{
+		InventoryContents.Sort([] (TObjectPtr<UItemBase> Item1, TObjectPtr<UItemBase> Item2)
+		{
+			return Item1->GetItemStackWeight() <= Item2->GetItemStackWeight();
+		});
+	}
+}
+
+void UInventoryComponent::SortByName(bool Ascending)
+{
+	if (Ascending)
+	{
+		InventoryContents.Sort([] (TObjectPtr<UItemBase> Item1, TObjectPtr<UItemBase> Item2)
+		{
+			return Item1->TextData.Name.ToString() <= Item2->TextData.Name.ToString();
+		});
+	}
+	else
+	{
+		InventoryContents.Sort([] (TObjectPtr<UItemBase> Item1, TObjectPtr<UItemBase> Item2)
+		{
+			return Item1->TextData.Name.ToString() >= Item2->TextData.Name.ToString();
+		});
+	}
+}
+
+void UInventoryComponent::SortByQuantity(bool Ascending)
+{
+	if (Ascending)
+	{
+		InventoryContents.Sort([] (TObjectPtr<UItemBase> Item1, TObjectPtr<UItemBase> Item2)
+		{
+			return Item1->Quantity >= Item2->Quantity;
+		});
+	}
+	else
+	{
+		InventoryContents.Sort([] (TObjectPtr<UItemBase> Item1, TObjectPtr<UItemBase> Item2)
+		{
+			return Item1->Quantity <= Item2->Quantity;
+		});
+	}
+}
+
+void UInventoryComponent::SortByRarity(bool Ascending)
+{
+	if (Ascending)
+	{
+		InventoryContents.Sort([] (TObjectPtr<UItemBase> Item1, TObjectPtr<UItemBase> Item2)
+		{
+			return Item1->ItemQuality >= Item2->ItemQuality;
+		});
+	}
+	else
+	{
+		InventoryContents.Sort([] (TObjectPtr<UItemBase> Item1, TObjectPtr<UItemBase> Item2)
+		{
+			return Item1->ItemQuality <= Item2->ItemQuality;
+		});
+	}
+}
+
 FItemAddResult UInventoryComponent::HandleNonStackableItems(UItemBase* ItemIn)
 {
 	//check if input item weight is valid
@@ -116,13 +188,135 @@ FItemAddResult UInventoryComponent::HandleNonStackableItems(UItemBase* ItemIn)
 
 int32 UInventoryComponent::HandleStackableItems(UItemBase* ItemIn, int32 RequestedAddAmount)
 {
-	return 0;
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::SanitizeFloat(RequestedAddAmount));
+	if (RequestedAddAmount <= 0 || FMath::IsNearlyZero(ItemIn->GetItemStackWeight()))
+	{
+		//invalid
+		return 0;
+	}
+	if ((ItemIn->NumericData.Weight * RequestedAddAmount) + InventoryTotalWeight > InventoryWeightCapacity)
+	{
+		//exceds weight
+		return 0;
+	}
+	
+	int32 AmountoDitribute = RequestedAddAmount; //how much we are trying to put in
+	UItemBase*  ExistingItem = FindNextPartialStack(ItemIn); //Finds same item in inventory and isnt full stacl
+	
+	//distribute over existing inventory items
+	while (ExistingItem)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Existing Item"));
+		const int32 AmountToMakeFull = CalculateNumberForFullStack(ExistingItem, AmountoDitribute); //amount to make stack full
+		const int32 WeightLimitAddAmount = CalculateWeightAddAmount(ExistingItem, AmountToMakeFull); 
+		
+		
+		//if remaining amount doesn't go past capacity
+		if (WeightLimitAddAmount > 0)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("(WeightLimitAddAmount > 0)"));
+			
+			if (ExistingItem->Quantity + AmountoDitribute > ExistingItem->NumericData.MaxStackSize)
+			{
+				UE_LOG(LogTemp, Warning, TEXT("AmountoDitribute > AmountToMakeFull"));
+				int32 Difference = ExistingItem->NumericData.MaxStackSize - ExistingItem->Quantity;
+				ExistingItem->SetQuantity(ExistingItem->NumericData.MaxStackSize);
+				InventoryTotalWeight += ExistingItem->GetItemSingleWight() * Difference;
+				GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::SanitizeFloat(Difference));
+				OnInventoryUpdated.Broadcast();
+				AddNewItem(ItemIn->CreateItemCopy(), Difference);
+				return AmountoDitribute;
+				
+			}
+			else
+			{
+				ExistingItem->SetQuantity(ExistingItem->Quantity + AmountoDitribute);
+				InventoryTotalWeight += ExistingItem->GetItemSingleWight() * AmountoDitribute;
+				OnInventoryUpdated.Broadcast();
+				return AmountoDitribute;
+			}
+			
+			
+		}
+		
+		
+		if (WeightLimitAddAmount <= 0)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("(WeightLimitAddAmount <= 0)"));
+			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::SanitizeFloat(RequestedAddAmount));
+			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::SanitizeFloat(AmountoDitribute));
+			if (AmountoDitribute != RequestedAddAmount)
+			{
+				UE_LOG(LogTemp, Warning, TEXT("(AmountoDitribute != RequestedAddAmount)"));
+				OnInventoryUpdated.Broadcast();
+				return RequestedAddAmount - AmountoDitribute;
+			}
+			
+			if (ExistingItem-> Quantity < ExistingItem->NumericData.MaxStackSize)
+			{
+				const int32 TryToAdd = ExistingItem->NumericData.MaxStackSize - ExistingItem->Quantity;
+				ItemIn->SetQuantity(ExistingItem->Quantity + TryToAdd);
+				AddNewItem(ItemIn->CreateItemCopy(), AmountoDitribute - TryToAdd);
+				return AmountoDitribute - TryToAdd;
+			}
+			else if (ExistingItem-> Quantity >= ExistingItem->NumericData.MaxStackSize)
+			{
+				AddNewItem(ItemIn->CreateItemCopy(), AmountoDitribute);
+				return AmountoDitribute;
+			}
+			else if ((AmountoDitribute + ExistingItem->Quantity) > ExistingItem->NumericData.MaxStackSize)
+			{
+				const int32 TryToAdd = ExistingItem->NumericData.MaxStackSize - ExistingItem->Quantity;
+				ItemIn->SetQuantity(ExistingItem->Quantity + TryToAdd);
+				AddNewItem(ItemIn->CreateItemCopy(), AmountoDitribute - TryToAdd);
+				return AmountoDitribute - TryToAdd;
+			}
+			
+			return 0;
+			
+		}
+		
+		//assumes everything was distributed
+		if (AmountoDitribute <= 0)
+		{
+			OnInventoryUpdated.Broadcast();
+			return RequestedAddAmount;
+		}
+		
+		ExistingItem = FindNextPartialStack(ItemIn);
+	}
+	
+	//no more stacks found but can still pickup, checks for free slots 
+	if (InventoryContents.Num() + 1 <= InventorySlotsCapacity)
+	{
+		const int32 WeightLimitAddAmount = CalculateWeightAddAmount(ItemIn, AmountoDitribute);
+		
+		if (WeightLimitAddAmount > 0)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("Check 1"));
+			if (WeightLimitAddAmount < AmountoDitribute)
+			{
+				UE_LOG(LogTemp, Warning, TEXT("Check 2"));
+				AmountoDitribute -= WeightLimitAddAmount;
+				ItemIn->SetQuantity(AmountoDitribute);
+				
+				AddNewItem(ItemIn->CreateItemCopy(), WeightLimitAddAmount);
+				return RequestedAddAmount - AmountoDitribute;
+			}
+			
+			AddNewItem(ItemIn, AmountoDitribute);
+			return RequestedAddAmount;
+		}
+	}
+	
+	OnInventoryUpdated.Broadcast();
+	return RequestedAddAmount - AmountoDitribute;
 }
 
 int32 UInventoryComponent::CalculateWeightAddAmount(UItemBase* ItemIn, int32 RequestedAddAmount)
 {
 	const int32 WeightMaxAddAmount = FMath::FloorToInt((GetWeightCapacity() - InventoryTotalWeight) / ItemIn->GetItemSingleWight());
-	if (WeightMaxAddAmount >= RequestedAddAmount)
+	if (WeightMaxAddAmount >= RequestedAddAmount) 
 	{
 		return RequestedAddAmount;
 	}
@@ -156,7 +350,7 @@ void UInventoryComponent::AddNewItem(UItemBase* Item, const int32 AmountToAdd)
 	NewItem->SetQuantity(AmountToAdd);
 	
 	InventoryContents.Add(NewItem);
-	InventoryTotalWeight += NewItem->GetItemSingleWight();
+	InventoryTotalWeight += NewItem->GetItemStackWeight();
 	OnInventoryUpdated.Broadcast();
 	
 }

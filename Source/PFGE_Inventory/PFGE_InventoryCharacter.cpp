@@ -15,6 +15,7 @@
 
 #include "DrawDebugHelpers.h"
 #include "Inventory/Components/InventoryComponent.h"
+#include "Inventory/World/Pickup.h"
 
 
 APFGE_InventoryCharacter::APFGE_InventoryCharacter()
@@ -307,6 +308,26 @@ void APFGE_InventoryCharacter::DoJumpEnd()
 {
 	// signal the character to stop jumping
 	StopJumping();
+}
+
+void APFGE_InventoryCharacter::DropItem(UItemBase* ItemToDrop, const int32 QuantityToDrop)
+{
+	if (PlayerInventory->FindMatchingItem(ItemToDrop)) //safty check on item
+	{
+		FActorSpawnParameters SpawnInfo;
+		SpawnInfo.Owner = this;
+		SpawnInfo.bNoFail = true;
+		SpawnInfo.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+		
+		const FVector SpawnLocation{GetActorLocation() + (GetActorForwardVector() * 100.0f)};
+		const FTransform SpawnTransform(GetActorRotation(), SpawnLocation);
+		
+		const int32 RemovedQuantity = PlayerInventory->RemoveAmountOfItem(ItemToDrop, QuantityToDrop);
+
+		
+		APickup* Pickup = GetWorld()->SpawnActor<APickup>(APickup::StaticClass(), SpawnTransform, SpawnInfo);
+		Pickup -> InitializeDrop(ItemToDrop, RemovedQuantity);
+	}
 }
 
 void APFGE_InventoryCharacter::UpdateInteractionWidget() const

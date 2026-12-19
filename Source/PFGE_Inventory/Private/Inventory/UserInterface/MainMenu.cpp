@@ -2,8 +2,9 @@
 
 
 #include "Inventory/UserInterface/MainMenu.h"
-
+#include "Inventory/UserInterface/Inventory/ItemDragDropOperation.h"
 #include "PFGE_InventoryCharacter.h"
+#include "Inventory/Items/ItemBase.h"
 
 void UMainMenu::NativeOnInitialized()
 {
@@ -19,7 +20,13 @@ void UMainMenu::NativeConstruct()
 
 bool UMainMenu::NativeOnDrop(const FGeometry& InGeometry, const FDragDropEvent& InDragDropEvent, UDragDropOperation* InOperation)
 {
-	return Super::NativeOnDrop(InGeometry, InDragDropEvent, InOperation);
 	
-	// cast operation to item drag drop, ensure player is valid, call drop item on player
+	const UItemDragDropOperation* ItemDragDrop = Cast<UItemDragDropOperation>(InOperation);
+	if (PlayerCharacter && ItemDragDrop->SourceItem)
+	{
+		PlayerCharacter->DropItem(ItemDragDrop->SourceItem, ItemDragDrop->SourceItem->Quantity);
+		return true;
+	}
+	return false;
+	
 }

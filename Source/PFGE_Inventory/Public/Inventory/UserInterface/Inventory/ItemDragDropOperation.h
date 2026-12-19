@@ -6,6 +6,8 @@
 #include "Blueprint/DragDropOperation.h"
 #include "ItemDragDropOperation.generated.h"
 
+class UItemBase;
+class UInventoryComponent;
 /**
  * 
  */
@@ -14,4 +16,10 @@ class PFGE_INVENTORY_API UItemDragDropOperation : public UDragDropOperation
 {
 	GENERATED_BODY()
 	
+public:	
+	UPROPERTY()
+	UItemBase* SourceItem;
+	
+	UPROPERTY()
+	UInventoryComponent* SourceInventory;
 };

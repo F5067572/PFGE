@@ -17,6 +17,7 @@ public class PFGE_Inventory : ModuleRules
 			"AIModule",
 			"StateTreeModule",
 			"GameplayStateTreeModule",
+			"SlateCore",
 			"UMG",
 			"Slate"
 		});

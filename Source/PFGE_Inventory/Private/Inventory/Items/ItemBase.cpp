@@ -48,6 +48,10 @@ void UItemBase::SetQuantity(const int32 NewQuantity)
 				OwningInventory->RemoveSingleInstanceOfItem(this);
 			}
 		}
+		else
+		{
+			UE_LOG(LogTemp, Error, TEXT("ItemBase OwningInventoryNull"))
+		}
 	}
 }
 

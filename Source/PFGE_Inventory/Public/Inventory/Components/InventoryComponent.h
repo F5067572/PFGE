@@ -106,6 +106,18 @@ public:
 	UFUNCTION(Category = "Inventory")
 	void SplitExistingStack(UItemBase* ItemIn, const int32 AmountToSplit);
 	
+	UFUNCTION(Category = "Sorting")
+	void SortByWeight(bool Ascending);
+	
+	UFUNCTION(Category = "Sorting")
+	void SortByName(bool Ascending);
+	
+	UFUNCTION(Category = "Sorting")
+	void SortByQuantity(bool Ascending);
+	
+	UFUNCTION(Category = "Sorting")
+	void SortByRarity(bool Ascending);
+	
 	
 	//getters
 	UFUNCTION(Category = "Inventory")

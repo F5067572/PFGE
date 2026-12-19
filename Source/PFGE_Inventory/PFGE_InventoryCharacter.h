@@ -8,6 +8,7 @@
 #include "Logging/LogMacros.h"
 #include "PFGE_InventoryCharacter.generated.h"
 
+class UItemBase;
 class UInventoryComponent;
 class APFGE_InventoryHUD;
 
@@ -147,6 +148,8 @@ public:
 	/** Handles jump pressed inputs from either controls or UI interfaces */
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void DoJumpEnd();
+	
+	void DropItem(UItemBase* ItemToDrop, const int32 QuantityToDrop);
 
 public:
 

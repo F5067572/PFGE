@@ -9,6 +9,7 @@
 #include "Inventory/Items/ItemBase.h"
 #include "Inventory/UserInterface/Inventory/DragItemVisual.h"
 #include "Inventory/UserInterface/Inventory/InventoryToolTip.h"
+#include "Inventory/UserInterface/Inventory/ItemDragDropOperation.h"
 
 void UInventoryItemSlot::NativeOnInitialized()
 {
@@ -36,10 +37,10 @@ void UInventoryItemSlot::NativeConstruct()
 			ItemBorder->SetBrushColor((FLinearColor::Blue));
 			break;
 		case EItemQuality::Epic:
-			ItemBorder->SetBrushColor((FLinearColor(136.0f, 20.0f, 179.0f, 1.0f))); //purple
+			ItemBorder->SetBrushColor((FLinearColor(0.5f, 0.4f, 0.75f, 1.0f))); //purple
 			break;
 		case EItemQuality::Legendary:
-			ItemBorder->SetBrushColor((FLinearColor(227.0f, 120.0f, 14.0f, 1.0f))); //orange
+			ItemBorder->SetBrushColor((FLinearColor(1.0f, 0.45f, 0.0f, 1.0f))); //orange
 			break;
 		default: ;
 		}
@@ -58,22 +59,54 @@ void UInventoryItemSlot::NativeConstruct()
 
 FReply UInventoryItemSlot::NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
 {
-	return Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
+	FReply Reply = Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
+	
+	if (InMouseEvent.GetEffectingButton() == EKeys::LeftMouseButton)
+	{
+		return Reply.Handled().DetectDrag(TakeWidget(), EKeys::LeftMouseButton);
+	}
+	
+	//submenu on rightclick
+	
+	return Reply.Unhandled();
+	
 }
 
 void UInventoryItemSlot::NativeOnMouseLeave(const FPointerEvent& InMouseEvent)
 {
 	Super::NativeOnMouseLeave(InMouseEvent);
+	
+	
 }
 
 void UInventoryItemSlot::NativeOnDragDetected(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent,
 	UDragDropOperation*& OutOperation)
 {
 	Super::NativeOnDragDetected(InGeometry, InMouseEvent, OutOperation);
+	
+	if (DragItemVisualClass)
+	{
+		const TObjectPtr<UDragItemVisual> DragVisual = CreateWidget<UDragItemVisual>(this, DragItemVisualClass);
+		DragVisual->ItemIcon->SetBrushFromTexture(ItemReference->AssetData.Icon);
+		DragVisual->ItemBorder->SetBrushColor(ItemBorder->GetBrushColor());
+		DragVisual->ItemQuantity->SetText(FText::AsNumber(ItemReference->Quantity));
+		
+		UItemDragDropOperation* DragItemOperation = NewObject<UItemDragDropOperation>();
+		DragItemOperation->SourceItem = ItemReference;
+		DragItemOperation->SourceInventory = ItemReference->OwningInventory;
+		
+		DragItemOperation->DefaultDragVisual = DragVisual;
+		DragItemOperation->Pivot = EDragPivot::TopLeft; //Where the visual conects to mouse
+		
+		OutOperation = DragItemOperation;
+	}
+	
 }
 
 bool UInventoryItemSlot::NativeOnDrop(const FGeometry& InGeometry, const FDragDropEvent& InDragDropEvent,
 	UDragDropOperation* InOperation)
 {
 	return Super::NativeOnDrop(InGeometry, InDragDropEvent, InOperation);
+	
+	
 }

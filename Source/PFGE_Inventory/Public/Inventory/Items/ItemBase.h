@@ -67,7 +67,7 @@ public:
 	FORCEINLINE float GetItemSingleWight() const {return NumericData.Weight;}; //Gets the Weight of 1 item
 	
 	UFUNCTION(Category = "Item")
-	FORCEINLINE bool IsFullItemStack() const {return Quantity > NumericData.MaxStackSize;}; //Checks to see if Stack limit is reached
+	FORCEINLINE bool IsFullItemStack() const {return Quantity >= NumericData.MaxStackSize;}; //Checks to see if Stack limit is reached
 	
 	UFUNCTION(Category = "Item")
 	void SetQuantity(const int32 NewQuantity); //Sets Quantity
