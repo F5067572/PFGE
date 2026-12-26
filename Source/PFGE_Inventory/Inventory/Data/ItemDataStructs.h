@@ -123,5 +123,4 @@ struct FItemData : public FTableRowBase
 	UPROPERTY(EditAnywhere, Category = "Item Data")
 	FItemAssetData AssetData;
 	
-	
 };
